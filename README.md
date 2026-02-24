@@ -206,18 +206,19 @@ Body: { author_name, author_title, rating, content, course_name, is_approved, cr
 
 ```
 YOUNIBUS/
-├── index.html              # 메인 HTML 페이지
+├── index.html              # 메인 웹사이트
+├── test-db.html           # 데이터베이스 테스트 페이지 ⭐ NEW
 ├── css/
 │   └── style.css          # 메인 스타일시트 (반응형)
 ├── js/
-│   ├── database.js        # 데이터베이스 관리 유틸리티
+│   ├── database.js        # 데이터베이스 관리 유틸리티 ⭐
 │   └── main.js            # JavaScript 기능 (API, 폼, 애니메이션)
-├── data/                   # 로컬 데이터베이스 (JSON)
+├── data/                   # 로컬 데이터베이스 (JSON) ⭐
 │   ├── inquiries.json     # 문의 데이터
-│   ├── reviews.json       # 리뷰 데이터
-│   └── references.json    # 레퍼런스 데이터
+│   ├── reviews.json       # 리뷰 데이터 (샘플 3개)
+│   └── references.json    # 레퍼런스 데이터 (샘플 6개)
 ├── README.md              # 프로젝트 문서
-└── DATABASE_GUIDE.md      # 데이터베이스 사용 가이드
+└── DATABASE_GUIDE.md      # 데이터베이스 사용 가이드 ⭐
 ```
 
 ---
@@ -248,7 +249,7 @@ YOUNIBUS/
 프로젝트의 모든 파일이 올바른 위치에 있는지 확인하세요.
 
 ### 2. 로컬 서버 실행
-정적 파일 서버 또는 Live Server를 사용하여 `index.html`을 실행하세요.
+정적 파일 서버 또는 Live Server를 사용하여 실행하세요.
 
 ```bash
 # Python 3
@@ -262,10 +263,36 @@ npx http-server
 
 ### 3. 브라우저에서 확인
 ```
-http://localhost:8000
+http://localhost:8000              # 메인 페이지
+http://localhost:8000/test-db.html # 데이터베이스 테스트 페이지
 ```
 
-### 4. 배포
+### 4. 데이터베이스 동작 확인
+
+#### 자동 Fallback 시스템
+시스템은 다음 순서로 작동합니다:
+1. **API 시도** → 성공 시 API 데이터 사용
+2. **API 실패** → 자동으로 로컬 `data/*.json` 파일 사용
+
+#### 테스트 페이지 사용
+`test-db.html` 페이지에서 데이터베이스를 테스트할 수 있습니다:
+- ✅ 모드 전환 (API ↔ 로컬)
+- ✅ 데이터 조회 테스트
+- ✅ 데이터 추가 테스트
+- ✅ 종합 테스트
+
+#### 콘솔에서 직접 테스트
+```javascript
+// 브라우저 개발자 도구 콘솔에서
+const reviews = await db.getData('reviews');
+console.table(reviews);
+
+// 로컬 모드로 전환
+db.enableLocalMode();
+const localData = await db.getData('references');
+```
+
+### 5. 배포
 Publish 탭을 통해 배포하면 즉시 온라인으로 접근 가능합니다.
 
 ---

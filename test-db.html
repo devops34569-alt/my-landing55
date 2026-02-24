@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Test - YOUNIBUS</title>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f8fafc;
+        }
+        h1 {
+            color: #1e293b;
+            border-bottom: 3px solid #16a34a;
+            padding-bottom: 10px;
+        }
+        .section {
+            background: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #15803d;
+        }
+        .result {
+            background: #f1f5f9;
+            padding: 20px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .status.api {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .status.local {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .controls {
+            margin: 20px 0;
+        }
+        pre {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🗄️ YOUNIBUS 데이터베이스 테스트</h1>
+
+    <div class="section">
+        <h2>데이터베이스 모드 제어</h2>
+        <div class="controls">
+            <button onclick="switchToAPI()">📡 API 모드로 전환</button>
+            <button onclick="switchToLocal()">📁 로컬 파일 모드로 전환</button>
+            <span id="currentMode" class="status api">API 모드</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📚 레퍼런스 데이터 테스트</h2>
+        <button onclick="loadReferences()">레퍼런스 불러오기</button>
+        <div id="referencesResult" class="result" style="display:none;"></div>
+    </div>
+
+    <div class="section">
+        <h2>⭐ 리뷰 데이터 테스트</h2>
+        <button onclick="loadReviews()">리뷰 불러오기</button>
+        <button onclick="loadApprovedReviews()">승인된 리뷰만 불러오기</button>
+        <div id="reviewsResult" class="result" style="display:none;"></div>
+    </div>
+
+    <div class="section">
+        <h2>📬 문의 데이터 테스트</h2>
+        <button onclick="loadInquiries()">문의 불러오기</button>
+        <button onclick="testAddInquiry()">테스트 문의 추가</button>
+        <div id="inquiriesResult" class="result" style="display:none;"></div>
+    </div>
+
+    <div class="section">
+        <h2>🧪 종합 테스트</h2>
+        <button onclick="runAllTests()">전체 테스트 실행</button>
+        <div id="allTestsResult" class="result" style="display:none;"></div>
+    </div>
+
+    <script src="js/database.js"></script>
+    <script>
+        // 모드 전환
+        function switchToAPI() {
+            db.enableAPIMode();
+            document.getElementById('currentMode').textContent = 'API 모드';
+            document.getElementById('currentMode').className = 'status api';
+            console.log('✅ API 모드 활성화');
+        }
+
+        function switchToLocal() {
+            db.enableLocalMode();
+            document.getElementById('currentMode').textContent = '로컬 파일 모드';
+            document.getElementById('currentMode').className = 'status local';
+            console.log('✅ 로컬 파일 모드 활성화');
+        }
+
+        // 레퍼런스 로드
+        async function loadReferences() {
+            const resultDiv = document.getElementById('referencesResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '로딩 중...';
+
+            try {
+                const data = await db.getData('references', { 
+                    limit: 100, 
+                    sort: 'order' 
+                });
+                
+                resultDiv.innerHTML = `
+<strong>✅ 레퍼런스 로드 성공!</strong>
+총 ${data.length}개 항목
+
+${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                resultDiv.innerHTML = `❌ 오류: ${error.message}`;
+            }
+        }
+
+        // 리뷰 로드
+        async function loadReviews() {
+            const resultDiv = document.getElementById('reviewsResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '로딩 중...';
+
+            try {
+                const data = await db.getData('reviews', { 
+                    limit: 100, 
+                    sort: '-created_date' 
+                });
+                
+                resultDiv.innerHTML = `
+<strong>✅ 리뷰 로드 성공!</strong>
+총 ${data.length}개 항목
+
+${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                resultDiv.innerHTML = `❌ 오류: ${error.message}`;
+            }
+        }
+
+        // 승인된 리뷰만 로드
+        async function loadApprovedReviews() {
+            const resultDiv = document.getElementById('reviewsResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '로딩 중...';
+
+            try {
+                const allReviews = await db.getData('reviews', { 
+                    limit: 100, 
+                    sort: '-created_date' 
+                });
+                
+                const approved = allReviews.filter(r => r.is_approved === true);
+                
+                resultDiv.innerHTML = `
+<strong>✅ 승인된 리뷰 로드 성공!</strong>
+전체: ${allReviews.length}개 / 승인됨: ${approved.length}개
+
+${JSON.stringify(approved, null, 2)}`;
+            } catch (error) {
+                resultDiv.innerHTML = `❌ 오류: ${error.message}`;
+            }
+        }
+
+        // 문의 로드
+        async function loadInquiries() {
+            const resultDiv = document.getElementById('inquiriesResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '로딩 중...';
+
+            try {
+                const data = await db.getData('inquiries', { 
+                    limit: 100, 
+                    sort: '-created_date' 
+                });
+                
+                resultDiv.innerHTML = `
+<strong>✅ 문의 로드 성공!</strong>
+총 ${data.length}개 항목
+
+${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                resultDiv.innerHTML = `❌ 오류: ${error.message}`;
+            }
+        }
+
+        // 테스트 문의 추가
+        async function testAddInquiry() {
+            const resultDiv = document.getElementById('inquiriesResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '추가 중...';
+
+            try {
+                const testData = {
+                    name: '테스트 사용자',
+                    email: 'test@example.com',
+                    phone: '010-1234-5678',
+                    subject: '테스트 문의',
+                    message: '이것은 테스트 문의입니다.',
+                    status: 'pending',
+                    created_date: new Date().toISOString()
+                };
+
+                const result = await db.addData('inquiries', testData);
+                
+                resultDiv.innerHTML = `
+<strong>✅ 문의 추가 성공!</strong>
+
+${JSON.stringify(result, null, 2)}
+
+<em>주의: 로컬 파일 모드에서는 실제 파일에 저장되지 않습니다.</em>`;
+            } catch (error) {
+                resultDiv.innerHTML = `❌ 오류: ${error.message}`;
+            }
+        }
+
+        // 전체 테스트
+        async function runAllTests() {
+            const resultDiv = document.getElementById('allTestsResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '테스트 실행 중...';
+
+            const results = [];
+
+            // 1. 레퍼런스 테스트
+            try {
+                const refs = await db.getData('references');
+                results.push(`✅ 레퍼런스: ${refs.length}개 항목`);
+            } catch (error) {
+                results.push(`❌ 레퍼런스: ${error.message}`);
+            }
+
+            // 2. 리뷰 테스트
+            try {
+                const reviews = await db.getData('reviews');
+                const approved = reviews.filter(r => r.is_approved === true);
+                results.push(`✅ 리뷰: ${reviews.length}개 항목 (승인됨: ${approved.length}개)`);
+            } catch (error) {
+                results.push(`❌ 리뷰: ${error.message}`);
+            }
+
+            // 3. 문의 테스트
+            try {
+                const inquiries = await db.getData('inquiries');
+                results.push(`✅ 문의: ${inquiries.length}개 항목`);
+            } catch (error) {
+                results.push(`❌ 문의: ${error.message}`);
+            }
+
+            // 4. 데이터 추가 테스트
+            try {
+                const testReview = {
+                    author_name: '테스트',
+                    author_title: '테스터',
+                    rating: 5,
+                    content: '테스트 리뷰',
+                    course_name: '테스트 과정',
+                    is_approved: false,
+                    created_date: new Date().toISOString()
+                };
+                const result = await db.addData('reviews', testReview);
+                results.push(`✅ 데이터 추가: 성공 (ID: ${result.id})`);
+            } catch (error) {
+                results.push(`❌ 데이터 추가: ${error.message}`);
+            }
+
+            resultDiv.innerHTML = `
+<strong>📊 전체 테스트 결과</strong>
+
+${results.join('\n')}
+
+<em>모든 테스트가 완료되었습니다!</em>`;
+        }
+
+        // 페이지 로드 시 초기 상태 표시
+        console.log('🗄️ Database Manager 초기화됨');
+        console.log('현재 모드:', db.useLocalFiles ? '로컬 파일' : 'API');
+    </script>
+</body>
+</html>

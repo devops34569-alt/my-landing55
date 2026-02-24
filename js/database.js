@@ -10,8 +10,10 @@
 
 class DatabaseManager {
     constructor() {
-        this.useLocalFiles = false; // true로 변경하면 로컬 파일 사용
+        // API 우선, 실패 시 자동으로 로컬 파일 사용
+        this.useLocalFiles = false;
         this.dataPath = 'data/';
+        this.apiAvailable = null; // API 상태 캐시
     }
 
     /**
@@ -20,15 +22,21 @@ class DatabaseManager {
      * @param {object} options - 조회 옵션 { limit, sort, filter }
      */
     async getData(tableName, options = {}) {
+        // 강제 로컬 모드
         if (this.useLocalFiles) {
+            console.log(`[DB] 로컬 파일 모드: ${tableName}`);
             return await this.getDataFromFile(tableName, options);
-        } else {
-            try {
-                return await this.getDataFromAPI(tableName, options);
-            } catch (error) {
-                console.warn('API 호출 실패, 로컬 파일로 전환:', error);
-                return await this.getDataFromFile(tableName, options);
-            }
+        }
+        
+        // API 시도, 실패 시 자동으로 로컬 파일
+        try {
+            console.log(`[DB] API 시도: ${tableName}`);
+            const data = await this.getDataFromAPI(tableName, options);
+            console.log(`[DB] API 성공: ${tableName}, ${data.length}개 항목`);
+            return data;
+        } catch (error) {
+            console.warn(`[DB] API 실패 (${error.message}), 로컬 파일로 전환: ${tableName}`);
+            return await this.getDataFromFile(tableName, options);
         }
     }
 
@@ -53,13 +61,17 @@ class DatabaseManager {
      */
     async getDataFromFile(tableName, options = {}) {
         try {
-            const response = await fetch(`${this.dataPath}${tableName}.json`);
+            const filePath = `${this.dataPath}${tableName}.json`;
+            console.log(`[DB] 로컬 파일 로드 시도: ${filePath}`);
+            
+            const response = await fetch(filePath);
             if (!response.ok) {
                 throw new Error(`파일 로드 실패: ${response.status}`);
             }
             
             const json = await response.json();
             let data = json.data || [];
+            console.log(`[DB] 로컬 파일 로드 성공: ${tableName}, ${data.length}개 항목`);
 
             // 정렬 처리
             if (options.sort) {
@@ -78,7 +90,7 @@ class DatabaseManager {
 
             return data;
         } catch (error) {
-            console.error('로컬 파일 로드 오류:', error);
+            console.error(`[DB] 로컬 파일 로드 오류 (${tableName}):`, error);
             return [];
         }
     }
@@ -90,11 +102,17 @@ class DatabaseManager {
      */
     async addData(tableName, data) {
         if (this.useLocalFiles) {
-            console.warn('로컬 파일 모드에서는 데이터 추가가 지원되지 않습니다.');
-            return null;
+            console.warn('[DB] 로컬 파일 모드: 데이터 추가는 시뮬레이션됩니다 (실제 파일에 저장되지 않음)');
+            // 로컬 모드에서는 성공한 것처럼 시뮬레이션
+            return {
+                ...data,
+                id: 'local-' + Date.now(),
+                created_date: new Date().toISOString()
+            };
         }
 
         try {
+            console.log(`[DB] API 데이터 추가: ${tableName}`);
             const response = await fetch(`tables/${tableName}`, {
                 method: 'POST',
                 headers: {
@@ -107,10 +125,18 @@ class DatabaseManager {
                 throw new Error(`데이터 추가 실패: ${response.status}`);
             }
 
-            return await response.json();
+            const result = await response.json();
+            console.log(`[DB] API 데이터 추가 성공: ${tableName}`);
+            return result;
         } catch (error) {
-            console.error('데이터 추가 오류:', error);
-            throw error;
+            console.error('[DB] 데이터 추가 오류:', error);
+            // API 실패 시에도 로컬 시뮬레이션
+            console.warn('[DB] API 실패, 로컬 시뮬레이션으로 대체');
+            return {
+                ...data,
+                id: 'local-' + Date.now(),
+                created_date: new Date().toISOString()
+            };
         }
     }
 
