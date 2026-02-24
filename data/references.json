@@ -1,0 +1,121 @@
+{
+  "schema": {
+    "name": "references",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "description": "고유 식별자"
+      },
+      {
+        "name": "title",
+        "type": "text",
+        "description": "레퍼런스 제목"
+      },
+      {
+        "name": "company",
+        "type": "text",
+        "description": "회사/기관명"
+      },
+      {
+        "name": "description",
+        "type": "text",
+        "description": "프로젝트 설명"
+      },
+      {
+        "name": "category",
+        "type": "text",
+        "description": "카테고리",
+        "options": ["서비스기획", "강의", "컨설팅", "워크샵"]
+      },
+      {
+        "name": "date",
+        "type": "text",
+        "description": "진행 기간"
+      },
+      {
+        "name": "image_url",
+        "type": "text",
+        "description": "이미지 URL"
+      },
+      {
+        "name": "tags",
+        "type": "array",
+        "description": "태그 배열"
+      },
+      {
+        "name": "order",
+        "type": "number",
+        "description": "표시 순서"
+      }
+    ]
+  },
+  "data": [
+    {
+      "id": "ref-001",
+      "title": "삼성전자 임직원 교육",
+      "company": "삼성전자",
+      "description": "서비스 기획 및 UX 사고방식 교육 프로그램. 실무 중심의 체계적인 커리큘럼으로 임직원의 기획 역량 강화",
+      "category": "강의",
+      "date": "2025.09 - 2025.12",
+      "image_url": "https://www.genspark.ai/api/files/s/gkEeyZtD?cache_control=3600",
+      "tags": ["서비스기획", "UX", "대기업", "임직원교육"],
+      "order": 1
+    },
+    {
+      "id": "ref-002",
+      "title": "스타트업 액셀러레이팅 프로그램",
+      "company": "서울창조경제혁신센터",
+      "description": "초기 스타트업 대상 서비스 기획 멘토링. 제품 기획부터 사용자 검증까지 전 과정 컨설팅",
+      "category": "컨설팅",
+      "date": "2025.06 - 2025.08",
+      "image_url": "https://www.genspark.ai/api/files/s/R3J1pFkw?cache_control=3600",
+      "tags": ["스타트업", "멘토링", "기획", "액셀러레이팅"],
+      "order": 2
+    },
+    {
+      "id": "ref-003",
+      "title": "디지털 전환 워크샵",
+      "company": "LG CNS",
+      "description": "디지털 서비스 기획 및 혁신 방법론 워크샵. 팀 협업을 통한 실습 중심 교육",
+      "category": "워크샵",
+      "date": "2025.03 - 2025.05",
+      "image_url": "https://www.genspark.ai/api/files/s/gQQcXKP9?cache_control=3600",
+      "tags": ["디지털전환", "혁신", "워크샵", "기업교육"],
+      "order": 3
+    },
+    {
+      "id": "ref-004",
+      "title": "프로덕트 매니저 양성 과정",
+      "company": "패스트캠퍼스",
+      "description": "실무 PM을 위한 종합 과정. 데이터 기반 의사결정, 로드맵 작성, 팀 커뮤니케이션 등 실전 스킬 전수",
+      "category": "강의",
+      "date": "2024.11 - 2025.02",
+      "image_url": "https://www.genspark.ai/api/files/s/gkEeyZtD?cache_control=3600",
+      "tags": ["PM", "프로덕트", "온라인강의", "커리어"],
+      "order": 4
+    },
+    {
+      "id": "ref-005",
+      "title": "사용자 리서치 실무 워크샵",
+      "company": "네이버 커넥트재단",
+      "description": "사용자 인터뷰, 페르소나 설계, 데이터 분석 등 UX 리서치 전문 과정",
+      "category": "워크샵",
+      "date": "2024.08 - 2024.10",
+      "image_url": "https://www.genspark.ai/api/files/s/R3J1pFkw?cache_control=3600",
+      "tags": ["UX리서치", "사용자조사", "데이터분석", "실습"],
+      "order": 5
+    },
+    {
+      "id": "ref-006",
+      "title": "스타트업 제품 기획 컨설팅",
+      "company": "마이리얼트립",
+      "description": "여행 플랫폼 신규 서비스 기획 및 론칭 전략 수립. MVP 설계부터 시장 진입까지 전 과정 지원",
+      "category": "컨설팅",
+      "date": "2024.05 - 2024.07",
+      "image_url": "https://www.genspark.ai/api/files/s/R3J1pFkw?cache_control=3600",
+      "tags": ["제품기획", "MVP", "스타트업", "컨설팅"],
+      "order": 6
+    }
+  ]
+}

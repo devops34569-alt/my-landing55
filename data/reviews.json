@@ -1,0 +1,79 @@
+{
+  "schema": {
+    "name": "reviews",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "description": "고유 식별자"
+      },
+      {
+        "name": "author_name",
+        "type": "text",
+        "description": "리뷰 작성자 이름"
+      },
+      {
+        "name": "author_title",
+        "type": "text",
+        "description": "작성자 직함/소속"
+      },
+      {
+        "name": "rating",
+        "type": "number",
+        "description": "평점 (1-5)"
+      },
+      {
+        "name": "content",
+        "type": "text",
+        "description": "리뷰 내용"
+      },
+      {
+        "name": "course_name",
+        "type": "text",
+        "description": "수강한 강의명"
+      },
+      {
+        "name": "is_approved",
+        "type": "bool",
+        "description": "승인 여부"
+      },
+      {
+        "name": "created_date",
+        "type": "datetime",
+        "description": "작성 일시"
+      }
+    ]
+  },
+  "data": [
+    {
+      "id": "review-001",
+      "author_name": "김민수",
+      "author_title": "ABC 기업 교육담당자",
+      "rating": 5,
+      "content": "유니 강사님의 서비스기획 강의는 정말 실무에 바로 적용할 수 있는 내용들로 가득했습니다. 특히 사용자 중심 사고방식과 데이터 기반 의사결정 방법론이 인상 깊었어요!",
+      "course_name": "서비스 기획 실무 과정",
+      "is_approved": true,
+      "created_date": "2026-01-15T09:00:00.000Z"
+    },
+    {
+      "id": "review-002",
+      "author_name": "박지영",
+      "author_title": "스타트업 PM",
+      "rating": 5,
+      "content": "현업에서 바로 활용 가능한 기획 프로세스와 도구들을 배울 수 있었습니다. 유니 강사님의 풍부한 경험이 느껴지는 강의였어요!",
+      "course_name": "프로덕트 기획 워크샵",
+      "is_approved": true,
+      "created_date": "2026-01-20T10:30:00.000Z"
+    },
+    {
+      "id": "review-003",
+      "author_name": "이준호",
+      "author_title": "IT 서비스 기획자",
+      "rating": 5,
+      "content": "15년 이상의 현장 경험을 바탕으로 한 생생한 사례 공유가 최고였습니다. 이론과 실무의 완벽한 조합!",
+      "course_name": "UX 기획 고급 과정",
+      "is_approved": true,
+      "created_date": "2026-02-01T14:00:00.000Z"
+    }
+  ]
+}

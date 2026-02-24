@@ -1,0 +1,49 @@
+{
+  "schema": {
+    "name": "inquiries",
+    "fields": [
+      {
+        "name": "id",
+        "type": "text",
+        "description": "고유 식별자"
+      },
+      {
+        "name": "name",
+        "type": "text",
+        "description": "문의자 이름"
+      },
+      {
+        "name": "email",
+        "type": "text",
+        "description": "문의자 이메일"
+      },
+      {
+        "name": "phone",
+        "type": "text",
+        "description": "문의자 연락처"
+      },
+      {
+        "name": "subject",
+        "type": "text",
+        "description": "문의 제목"
+      },
+      {
+        "name": "message",
+        "type": "text",
+        "description": "문의 내용"
+      },
+      {
+        "name": "status",
+        "type": "text",
+        "description": "처리 상태",
+        "options": ["pending", "in_progress", "completed"]
+      },
+      {
+        "name": "created_date",
+        "type": "datetime",
+        "description": "문의 일시"
+      }
+    ]
+  },
+  "data": []
+}
